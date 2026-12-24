@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskAnything AI — General-Purpose Assistant</title>
+  <meta name="description" content="Ask any question and get real-time streaming AI answers across coding, science, math, writing, and everyday topics — powered by Vercel AI Gateway." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✦</div>
+        <div>
+          <h1>AskAnything AI</h1>
+          <p class="subtitle">Powered by Vercel AI Gateway</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="model-picker" aria-label="Select AI model">
+          <span class="model-label">Model</span>
+          <select id="model-select">
+            <option value="google/gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
+          </select>
+        </label>
+        <button id="new-chat-btn" type="button" class="btn-secondary">New Chat</button>
+      </div>
+    </header>
+
+    <main id="chat-container" class="chat-container" role="log" aria-live="polite">
+      <section id="welcome-screen" class="welcome">
+        <div class="welcome-badge">AI Assistant · Multi-Model</div>
+        <h2>Ask me anything.</h2>
+        <p class="welcome-desc">
+          Coding, science, math, writing, study help, or everyday questions — get instant streaming answers with full conversation memory.
+        </p>
+
+        <div class="starter-grid">
+          <button type="button" class="starter-card" data-prompt="Explain how recursion works in Python with a simple example and a real-world analogy.">
+            <span class="starter-title">Coding help</span>
+            <span class="starter-text">Explain recursion in Python with a simple example</span>
+          </button>
+          <button type="button" class="starter-card" data-prompt="Why is the sky blue, and why do sunsets look orange and red? Explain simply.">
+            <span class="starter-title">Science &amp; curiosity</span>
+            <span class="starter-text">Why is the sky blue and why are sunsets red?</span>
+          </button>
+          <button type="button" class="starter-card" data-prompt="Write a concise, professional email asking a professor for a project deadline extension of 2 days.">
+            <span class="starter-title">Writing assistant</span>
+            <span class="starter-text">Draft a polite email requesting a deadline extension</span>
+          </button>
+          <button type="button" class="starter-card" data-prompt="Give me a practical 7-day study plan to prepare for a Python interview as a beginner.">
+            <span class="starter-title">Study &amp; career</span>
+            <span class="starter-text">Build a 7-day beginner Python interview plan</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="messages" class="messages"></div>
+    </main>
+
+    <footer class="composer-wrap">
+      <div id="error-banner" class="error-banner" hidden role="alert">
+        <span id="error-text"></span>
+        <button id="retry-btn" type="button" class="btn-retry">Retry</button>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <textarea
+          id="prompt-input"
+          rows="1"
+          placeholder="Ask any question... (Enter to send, Shift+Enter for new line)"
+          aria-label="Ask any question"
+          maxlength="4000"
+        ></textarea>
+
+        <div class="composer-actions">
+          <span id="char-count" class="char-count">0/4000</span>
+          <button id="stop-btn" type="button" class="btn-stop" hidden>Stop</button>
+          <button id="send-btn" type="submit" class="btn-send" aria-label="Send message">
+            Send ↑
+          </button>
+        </div>
+      </form>
+
+      <p class="disclaimer">
+        AI responses can occasionally be inaccurate — verify important facts. Looking for the rule-based assignment?
+        <a href="https://student-support-chatbot-surbhi.vercel.app" target="_blank" rel="noopener noreferrer">Open Student Support Chatbot ↗</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
