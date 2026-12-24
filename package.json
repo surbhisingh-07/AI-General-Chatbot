@@ -1,0 +1,15 @@
+{
+  "name": "ai-general-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check api/chat.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "ai": "^7.1.20"
+  }
+}
